@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Talking Plant – AI Dashboard</title>
+  
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet" />
+  
+  <!-- CSS Link -->
+  <link rel="stylesheet" href="style.css" />
+
+  <!-- Firebase SDK (Replace config with your Firebase info) -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/9.22.0/firebase-app.js";
+    import { getDatabase, ref, onValue } from "https://www.gstatic.com/firebasejs/9.22.0/firebase-database.js";
+
+    const firebaseConfig = {
+      apiKey: "YOUR_API_KEY",
+      authDomain: "YOUR_PROJECT.firebaseapp.com",
+      databaseURL: "https://YOUR_PROJECT.firebaseio.com",
+      projectId: "YOUR_PROJECT",
+      storageBucket: "YOUR_PROJECT.appspot.com",
+      messagingSenderId: "YOUR_SENDER_ID",
+      appId: "YOUR_APP_ID"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const database = getDatabase(app);
+    window.database = database; // Make accessible in script.js
+  </script>
+</head>
+
+<body>
+  <div class="container">
+    <h1>🌱 Talking Plant – AI Dashboard</h1>
+
+    <nav>
+      <button id="home-btn" class="active">Home Dashboard</button>
+      <button id="chat-btn">AI Chatbot</button>
+    </nav>
+
+    <!-- Home Dashboard Section -->
+    <section id="home" class="section active">
+      <div class="plant-image">
+        <img src="Gemini_Generated_Image_exstkcexstkcexst.png" alt="Plant Image" class="animate-pulse" />
+      </div>
+
+      <div class="sensor-grid">
+        <div class="sensor-card">
+          <h3>Soil Moisture</h3>
+          <p id="moisture">--%</p>
+          <div class="progress-bar"><div id="moisture-bar" class="progress-fill"></div></div>
+        </div>
+
+        <div class="sensor-card">
+          <h3>Temperature</h3>
+          <p id="temperature">--°C</p>
+          <div class="progress-bar"><div id="temp-bar" class="progress-fill"></div></div>
+        </div>
+
+        <div class="sensor-card">
+          <h3>Humidity</h3>
+          <p id="humidity">--%</p>
+          <div class="progress-bar"><div id="humidity-bar" class="progress-fill"></div></div>
+        </div>
+
+        <div class="sensor-card">
+          <h3>Light Intensity</h3>
+          <p id="light">--%</p>
+          <div class="progress-bar"><div id="light-bar" class="progress-fill"></div></div>
+        </div>
+      </div>
+
+      <div class="mood-status">
+        <h3>Plant Mood: <span id="mood-emoji">😊</span></h3>
+        <p id="status-message">Loading sensor data...</p>
+      </div>
+    </section>
+
+    <!-- AI Chatbot Section -->
+    <section id="chat" class="section">
+      <div class="chat-window">
+        <div class="chat-input">
+  <input type="text" id="user-input" placeholder="Or type your own plant question..." autocomplete="off" />
+  <button id="send-btn">Send</button>
+</div>
+
+        <div class="question-options">
+          <h3>Ask about your plant:</h3>
+          <button onclick="askQuestion('health')">How is the plant's health?</button>
+          <button onclick="askQuestion('mood')">What's the plant's mood?</button>
+          <button onclick="askQuestion('moisture')">How is the soil moisture?</button>
+          <button onclick="askQuestion('temperature')">What's the temperature like?</button>
+          <button onclick="askQuestion('humidity')">How is the humidity?</button>
+          <button onclick="askQuestion('light')">How is the light level?</button>
+          <button onclick="askQuestion('condition')">What's the overall condition?</button>
+          <button onclick="askQuestion('care')">What care does it need?</button>
+          <button onclick="askQuestion('tips')">Give me care tips.</button>
+        </div>
+        
+        <div id="chat-messages" class="messages"></div>
+        
+        <div class="chat-input">
+          <input type="text" id="user-input" placeholder="Or type your own plant question..." />
+          <button id="send-btn">Send</button>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
